@@ -2,21 +2,29 @@ model VehicleDigitalTwin1
 
 global {
 	
+	float step <- 1 #year;
+	
 	list<string> ingredients;
 	
-	list<string> factories;
+	map<string, float> ingredient_stock;
+	
+	list<string> equipments;
+	
+	map<string, int> equipment_stock;
+	
+	map<string, map<string, float>> equipment_recipe;
 	
 	list<string> products;
 	
-	int vehicle_lifespan;
+	map<string, int> product_stock;
 	
-	float damage_probability min: 0.0 max: 1.0;
+	map<string, map<string, int>> product_recipe;
 	
-	map<string, float> social_stock;
+	list<string> companies;
 	
-	map<string, int> social_wealth;
+	float max_deployment;
 	
-	map<string, float> recycling_ratio;
+	int proposed_lifespan;
 	
 	map<string, int> proportional_rule(map<string, int> clients_reservation, int available_sum){
 		
@@ -48,53 +56,26 @@ global {
 
 species industry {
 	
-	string unit_type;
-	
-	list<string> input_materials;
-	
-	map<string, float> input_quantities;
-	
-	list<string> output_products;
+	string industry_name;
 	
 } 
 
 species factory parent: industry{
 	
-	list<string> clients;
 	
-	map<string, int> clients_reservation;
-	
-	map<string, int> clients_solution;
-	
-	action take_order(){
-		
-	}
-	
-	action allocate(){
-		
-	}
-	
-	action produce(){
-		
-	}
-	
-	action deliver(){
-		
-	}
-	
-	reflex work{
-		
-	}
 	
 }
 
 species company parent: industry{
 	
-	list<string> equipments;
-	
-	map<string, int> equipment_stock;
-	
 	int max_producibility;
 	
+}
 
+species product_ {
+	
+	string product_name;
+	
+	int product_lifespan <- proposed_lifespan;
+	
 }
